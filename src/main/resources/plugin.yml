@@ -1,0 +1,27 @@
+name: WarpNest
+version: '1.0.0'
+main: it.warpnest.WarpNest
+api-version: '${apiVersion}'
+description: Salva i tuoi luoghi preferiti e teletrasportati con un comando.
+author: WarpNest
+commands:
+  salva:
+    description: Salva la tua posizione attuale.
+    usage: /salva <nome>
+    permission: warpnest.use
+  vai:
+    description: Teletrasportati in un luogo salvato.
+    usage: /vai <nome>
+    permission: warpnest.use
+  luoghi:
+    description: Mostra tutti i tuoi luoghi salvati.
+    usage: /luoghi
+    permission: warpnest.use
+  elimina:
+    description: Elimina un luogo salvato.
+    usage: /elimina <nome>
+    permission: warpnest.use
+permissions:
+  warpnest.use:
+    description: Gestisci i luoghi personali
+    default: true
