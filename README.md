@@ -1,84 +1,44 @@
-# WarpNest 1.0.0 — Plugin per Paper 26.4
+# WarpNest 1.1.0
 
-Salva i tuoi luoghi preferiti e teletrasportati con un comando sul tuo server Minecraft.
+Plugin per Paper 26.4, compilato con Java 25 e Paper API `26.4.build.71-alpha`. La compilazione è riuscita; il plugin non è stato testato su un server Paper reale. Verificare su un server di prova prima della produzione.
 
-## Requisiti
+## Installazione e aggiornamento
 
-- Server **Paper 26.4** (Paper API 26.4.build.71-alpha)
-- **Java 25** (obbligatorio per Paper 26.x)
+Spegni il server, fai un backup di `plugins/WarpNest/`, rimuovi il precedente JAR WarpNest dalla cartella `plugins` e copia `WarpNest-1.1.0.jar`. Riavvia il server. Non lasciare entrambi i JAR nella cartella. Le posizioni esistenti in `plugins/WarpNest/luoghi.yml` vengono mantenute.
 
-## Comandi
+## Luoghi
 
-| Comando | Descrizione |
-|---|---|
-| `/salva <nome>` | Salva la tua posizione attuale con il nome dato |
-| `/vai <nome>` | Teletrasportati in un luogo salvato |
-| `/luoghi` | Mostra tutti i tuoi luoghi salvati |
-| `/elimina <nome>` | Elimina un luogo salvato |
+- `/salva <nome>` salva la tua posizione; il nome può contenere fino a 32 lettere, numeri, trattini e underscore.
+- `/vai <nome>` ti porta al luogo personale salvato.
+- `/luoghi` elenca i tuoi luoghi.
+- `/elimina <nome>` elimina un luogo.
 
-Esempio: `/salva casa` → allontanati → `/vai casa`.
+## Richieste
 
-I nomi possono contenere da 1 a 32 caratteri tra lettere, numeri, trattini (`-`) e underscore (`_`).
-I luoghi sono **personali** (unici per giocatore) e persistono dopo il riavvio del server.
-Il plugin salva anche direzione dello sguardo (yaw/pitch) e mondo di appartenenza.
+- `/vado <giocatore>` chiede di raggiungere un giocatore.
+- `/vieni <giocatore>` invita un giocatore a raggiungerti.
+- `/si [giocatore]` accetta; `/no [giocatore]` rifiuta una richiesta. Se ci sono più richieste specifica il nome.
+- `/annulla <giocatore>` annulla una richiesta inviata.
+- `/ignora <giocatore>` ignora o riattiva le sue richieste.
+- `/auto` attiva/disattiva l'accettazione automatica delle richieste `/vado` ricevute, non degli inviti `/vieni`.
+- `/accesso` blocca o riabilita gli arrivi alla tua posizione.
+- `/blocca <giocatore>` blocca o sblocca i teletrasporti con quel giocatore in entrambe le direzioni.
 
-> ⚠️ Salva solo posizioni sicure: il plugin non controlla i blocchi di destinazione
-> (ad esempio, non verifica che il punto di arrivo sia asciutto o al sicuro).
+Le richieste scadono dopo 60 secondi per impostazione predefinita. Il valore `timeout-seconds` in `plugins/WarpNest/config.yml` può essere modificato tra 5 e 600; usa `/ricarica` per applicarlo. Le preferenze persistono in `luoghi.yml`; le richieste in attesa no.
 
-## Permessi
+## Utilità e amministrazione
 
-| Permesso | Effetto | Predefinito |
-|---|---|---|
-| `warpnest.use` | Usa tutti i comandi di WarpNest | `true` (tutti i giocatori) |
+- `/torna` torna alla posizione prima dell'ultimo teletrasporto della sessione. Non persiste dopo la disconnessione.
+- `/menu` mostra i pulsanti interattivi in chat.
+- `/info` mostra versione e impostazioni.
+- `/tutti` invita tutti i giocatori a raggiungerti: ogni giocatore deve accettare.
+- `/riporta <giocatore>` riporta un giocatore alla sua posizione precedente.
+- `/ricarica` ricarica configurazione e luoghi, cancellando le richieste in attesa.
 
-Per riservare i comandi solo ad alcuni giocatori, imposta `default: false` nel
-`plugin.yml` e assegna il permesso con il tuo plugin di permessi (es. LuckPerms).
+Gli ultimi tre comandi richiedono `warpnest.admin` (predefinito: OP). Gli altri richiedono `warpnest.use` (predefinito: tutti).
 
-## Installazione
+Il plugin non controlla che le destinazioni siano sicure. Gli altri plugin potrebbero usare comandi con lo stesso nome: in caso di conflitto usa il prefisso, ad esempio `/warpnest:menu`.
 
-1. Spegni il server.
-2. Copia `WarpNest-1.0.0.jar` nella cartella `plugins` del server.
-3. Riavvia il server.
-4. In gioco digita `/salva casa`, allontanati e usa `/vai casa` per provare.
+## Compilazione
 
-I dati vengono creati automaticamente in `plugins/WarpNest/luoghi.yml`.
-Effettua backup regolari di questa cartella.
-
-## Compilazione dai sorgenti
-
-Requisiti: **JDK 25** e **Gradle 9.1 o superiore**.
-
-```bash
-gradle clean build
-```
-
-Il JAR compilato si trova in `build/libs/WarpNest-1.0.0.jar`.
-
-### Aggiornare la versione di Paper API
-
-Modifica `gradle.properties`:
-
-```properties
-paperVersion=26.4.build.71-alpha
-apiVersion=26.4
-```
-
-Poi ricompila con `gradle clean build` e prova il plugin su un server di test
-prima di metterlo in produzione.
-
-## Struttura del progetto
-
-```
-WarpNest/
-├── build.gradle.kts          # configurazione build (Gradle Kotlin DSL)
-├── settings.gradle.kts       # nome del progetto
-├── gradle.properties         # versioni Paper API / API
-├── src/main/java/it/warpnest/
-│   └── WarpNest.java         # codice del plugin
-└── src/main/resources/
-    └── plugin.yml            # comandi, permessi e metadati
-```
-
-## Licenza
-
-Uso libero per il tuo server. Buon divertimento!
+Con JDK 25 e Gradle 9.1 o superiore, esegui `gradle clean build`. Il JAR si trova in `build/libs/WarpNest-1.1.0.jar`. Versione esatta della API in `gradle.properties`.

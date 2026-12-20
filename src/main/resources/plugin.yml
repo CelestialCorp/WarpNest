@@ -1,27 +1,67 @@
 name: WarpNest
-version: '1.0.0'
+version: '1.1.0'
 main: it.warpnest.WarpNest
 api-version: '${apiVersion}'
-description: Salva i tuoi luoghi preferiti e teletrasportati con un comando.
-author: WarpNest
 commands:
   salva:
-    description: Salva la tua posizione attuale.
-    usage: /salva <nome>
+    usage: '/salva <nome>'
     permission: warpnest.use
   vai:
-    description: Teletrasportati in un luogo salvato.
-    usage: /vai <nome>
+    usage: '/vai <nome>'
     permission: warpnest.use
   luoghi:
-    description: Mostra tutti i tuoi luoghi salvati.
-    usage: /luoghi
+    usage: '/luoghi'
     permission: warpnest.use
   elimina:
-    description: Elimina un luogo salvato.
-    usage: /elimina <nome>
+    usage: '/elimina <nome>'
     permission: warpnest.use
+  vado:
+    usage: '/vado <giocatore>'
+    permission: warpnest.use
+  vieni:
+    usage: '/vieni <giocatore>'
+    permission: warpnest.use
+  si:
+    usage: '/si [giocatore]'
+    permission: warpnest.use
+  no:
+    usage: '/no [giocatore]'
+    permission: warpnest.use
+  annulla:
+    usage: '/annulla <giocatore>'
+    permission: warpnest.use
+  ignora:
+    usage: '/ignora <giocatore>'
+    permission: warpnest.use
+  auto:
+    usage: '/auto'
+    permission: warpnest.use
+  accesso:
+    usage: '/accesso'
+    permission: warpnest.use
+  blocca:
+    usage: '/blocca <giocatore>'
+    permission: warpnest.use
+  torna:
+    usage: '/torna'
+    permission: warpnest.use
+  menu:
+    usage: '/menu'
+    permission: warpnest.use
+  info:
+    usage: '/info'
+    permission: warpnest.use
+  tutti:
+    usage: '/tutti'
+    permission: warpnest.admin
+  riporta:
+    usage: '/riporta <giocatore>'
+    permission: warpnest.admin
+  ricarica:
+    usage: '/ricarica'
+    permission: warpnest.admin
 permissions:
   warpnest.use:
-    description: Gestisci i luoghi personali
     default: true
+  warpnest.admin:
+    default: op

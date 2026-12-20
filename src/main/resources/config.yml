@@ -1,0 +1,2 @@
+# Durata delle richieste, in secondi (da 5 a 600)
+timeout-seconds: 60

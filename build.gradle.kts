@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "it.warpnest"
-version = "1.0.0"
+version = "1.1.0"
 
 // Versione esatta della Paper API usata per compilare
 // e versione API dichiarata nel plugin.yml (es. 26.4).
