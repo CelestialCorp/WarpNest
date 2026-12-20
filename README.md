@@ -82,5 +82,3 @@ WarpNest/
 ## Licenza
 
 Uso libero per il tuo server. Buon divertimento!
-
-Nota: compilato con una build alpha della Paper API 26.4. Non è stato eseguito un test su un server Paper reale; verifica il funzionamento su un server di prova prima dell’uso in produzione.
