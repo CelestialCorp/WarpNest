@@ -1,5 +1,5 @@
 name: WarpNest
-version: '1.1.0'
+version: '1.2.0'
 main: it.warpnest.WarpNest
 api-version: '${apiVersion}'
 commands:
@@ -60,6 +60,10 @@ commands:
   ricarica:
     usage: '/ricarica'
     permission: warpnest.admin
+  morte:
+    description: Torna al punto della tua ultima morte.
+    usage: /morte
+    permission: warpnest.use
 permissions:
   warpnest.use:
     default: true

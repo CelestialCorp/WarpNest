@@ -9,6 +9,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.player.*;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -86,6 +87,44 @@ public final class Commands implements Listener, TabExecutor {
     public void moved(PlayerTeleportEvent e) {
         if (e.getTo() != null && !e.getFrom().equals(e.getTo())) previous.put(id(e.getPlayer()),e.getFrom().clone());
     }
+    /** Salva l'ultimo punto di morte separatamente dai luoghi personali. */
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void died(PlayerDeathEvent event) {
+        Player p = event.getPlayer();
+        Location loc = p.getLocation();
+        String key = "deaths." + id(p);
+        data.set(key + ".world", p.getWorld().getUID().toString());
+        data.set(key + ".x", loc.getX());
+        data.set(key + ".y", loc.getY());
+        data.set(key + ".z", loc.getZ());
+        data.set(key + ".yaw", loc.getYaw());
+        data.set(key + ".pitch", loc.getPitch());
+        try { data.save(file); }
+        catch (IOException e) {
+            plugin.getLogger().warning("Impossibile salvare il punto di morte di " + p.getName() + ": " + e);
+            message(p, "Impossibile salvare su disco il punto di morte; avvisa un amministratore.");
+        }
+    }
+
+    private boolean death(Player p) {
+        var saved = data.getConfigurationSection("deaths." + id(p));
+        Location target;
+        if (saved == null) {
+            // Paper può già conoscere l'ultimo punto anche prima dell'installazione del plugin.
+            target = p.getLastDeathLocation();
+            if (target == null) return message(p, "Nessun punto di morte disponibile.");
+        } else {
+            World world;
+            try { world = Bukkit.getWorld(UUID.fromString(saved.getString("world", ""))); }
+            catch (IllegalArgumentException ex) { return message(p, "Identificativo del mondo del punto di morte non valido."); }
+            if (world == null) return message(p, "Il mondo del punto di morte non è caricato.");
+            target = new Location(world, saved.getDouble("x"), saved.getDouble("y"), saved.getDouble("z"),
+                    (float) saved.getDouble("yaw"), (float) saved.getDouble("pitch"));
+        }
+        if (!target.isWorldLoaded()) return message(p, "Il mondo del punto di morte non è caricato.");
+        teleport(p, target.clone());
+        return true;
+    }
     @EventHandler public void quit(PlayerQuitEvent e) {
         UUID u = id(e.getPlayer());
         requests.removeIf(r -> r.from.equals(u) || r.to.equals(u));
@@ -158,7 +197,7 @@ public final class Commands implements Listener, TabExecutor {
             try { read(); requests.clear(); return message(sender,"Configurazione e luoghi ricaricati. Richieste azzerate."); }
             catch(Exception e) { return message(sender,"Errore YAML: "+e.getMessage()); }
         }
-        if (cmd.equals("info")) return message(sender,"WarpNest 1.1.0 | "+Bukkit.getName()+" "+Bukkit.getVersion()+" | Java "+Runtime.version().feature()+" | Scadenza: "+timeout+" s");
+        if (cmd.equals("info")) return message(sender,"WarpNest 1.2.0 | "+Bukkit.getName()+" "+Bukkit.getVersion()+" | Java "+Runtime.version().feature()+" | Scadenza: "+timeout+" s");
         if (cmd.equals("riporta")) {
             if (args.length!=1) return false;
             Player q=Bukkit.getPlayerExact(args[0]);
@@ -167,6 +206,10 @@ public final class Commands implements Listener, TabExecutor {
         }
         if (!(sender instanceof Player p)) return message(sender,"Comando riservato ai giocatori.");
         if (Set.of("salva","vai","luoghi","elimina").contains(cmd)) return places(sender,c,label,args);
+        if (cmd.equals("morte")) {
+            if (args.length != 0) return false;
+            return death(p);
+        }
         if (Set.of("si","no","annulla").contains(cmd)) return answer(p,cmd,args);
         if (Set.of("menu","torna","accesso","auto","tutti").contains(cmd) && args.length!=0) return false;
         switch(cmd) {

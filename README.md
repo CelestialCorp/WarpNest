@@ -1,10 +1,10 @@
-# WarpNest 1.1.0
+# WarpNest 1.2.0
 
 Plugin per Paper 26.4, compilato con Java 25 e Paper API `26.4.build.71-alpha`. La compilazione è riuscita; il plugin non è stato testato su un server Paper reale. Verificare su un server di prova prima della produzione.
 
 ## Installazione e aggiornamento
 
-Spegni il server, fai un backup di `plugins/WarpNest/`, rimuovi il precedente JAR WarpNest dalla cartella `plugins` e copia `WarpNest-1.1.0.jar`. Riavvia il server. Non lasciare entrambi i JAR nella cartella. Le posizioni esistenti in `plugins/WarpNest/luoghi.yml` vengono mantenute.
+Spegni il server, fai un backup di `plugins/WarpNest/`, rimuovi il precedente JAR WarpNest dalla cartella `plugins` e copia `WarpNest-1.2.0.jar`. Riavvia il server. Non lasciare entrambi i JAR nella cartella. Le posizioni esistenti in `plugins/WarpNest/luoghi.yml` vengono mantenute.
 
 ## Luoghi
 
@@ -28,6 +28,7 @@ Le richieste scadono dopo 60 secondi per impostazione predefinita. Il valore `ti
 
 ## Utilità e amministrazione
 
+- `/morte` ti teletrasporta al punto della tua ultima morte. Il punto viene salvato anche dopo i riavvii; il mondo deve essere caricato.
 - `/torna` torna alla posizione prima dell'ultimo teletrasporto della sessione. Non persiste dopo la disconnessione.
 - `/menu` mostra i pulsanti interattivi in chat.
 - `/info` mostra versione e impostazioni.
@@ -41,4 +42,4 @@ Il plugin non controlla che le destinazioni siano sicure. Gli altri plugin potre
 
 ## Compilazione
 
-Con JDK 25 e Gradle 9.1 o superiore, esegui `gradle clean build`. Il JAR si trova in `build/libs/WarpNest-1.1.0.jar`. Versione esatta della API in `gradle.properties`.
+Con JDK 25 e Gradle 9.1 o superiore, esegui `gradle clean build`. Il JAR si trova in `build/libs/WarpNest-1.2.0.jar`. Versione esatta della API in `gradle.properties`.
